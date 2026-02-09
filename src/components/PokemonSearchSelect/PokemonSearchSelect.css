@@ -1,0 +1,213 @@
+.pokemon-search-select {
+  position: relative;
+  width: 100%;
+}
+
+.pokemon-search-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.pokemon-search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-height: 48px;
+}
+
+.pokemon-search-input-wrapper:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.pokemon-search-input-wrapper.open {
+  border-color: var(--color-accent-primary);
+  box-shadow: 0 0 0 2px rgba(255, 61, 90, 0.2);
+}
+
+.pokemon-search-icon {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.pokemon-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  outline: none;
+  min-width: 0;
+}
+
+.pokemon-search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.pokemon-search-chevron {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.pokemon-search-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Selected State */
+.pokemon-search-selected {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.pokemon-search-sprite {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.pokemon-search-name {
+  flex: 1;
+  font-weight: var(--font-weight-medium);
+  text-transform: capitalize;
+}
+
+.pokemon-search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 50%;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.pokemon-search-clear:hover {
+  background: rgba(255, 61, 90, 0.2);
+  color: var(--color-accent-primary);
+}
+
+/* Dropdown */
+.pokemon-search-dropdown,
+.pokemon-search-dropdown-portal {
+  /* Position handled by JS for portal, CSS for normal */
+  max-height: 300px;
+  overflow-y: auto;
+  background: var(--color-bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 9999; /* High z-index for portal */
+  animation: dropdownFadeIn 0.15s ease;
+}
+
+.pokemon-search-dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
+}
+
+.pokemon-search-dropdown-portal {
+  /* Fixed/Absolute position set by JS */
+  box-sizing: border-box; /* Ensure padding/border included in width */
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pokemon-search-loading,
+.pokemon-search-empty {
+  padding: var(--space-lg);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.pokemon-search-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.pokemon-search-option:hover,
+.pokemon-search-option.highlighted {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pokemon-search-option.selected {
+  background: rgba(255, 61, 90, 0.1);
+}
+
+.pokemon-option-sprite {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.pokemon-option-id {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  min-width: 50px;
+}
+
+.pokemon-option-name {
+  flex: 1;
+  font-weight: var(--font-weight-medium);
+  text-transform: capitalize;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .pokemon-search-input-wrapper {
+    min-height: 44px;
+  }
+
+  .pokemon-search-dropdown {
+    max-height: 250px;
+  }
+
+  .pokemon-option-sprite {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pokemon-search-dropdown {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-height: 60vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-bottom: none;
+  }
+}

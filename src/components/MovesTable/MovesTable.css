@@ -1,0 +1,116 @@
+.moves-section {
+  margin-top: var(--space-3xl);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.moves-header {
+  padding: var(--space-xl);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.moves-header h2 {
+  font-size: var(--font-size-2xl);
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.moves-tabs {
+  padding: 0 var(--space-xl);
+  display: flex;
+  gap: var(--space-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  overflow-x: auto;
+}
+
+.move-tab {
+  padding: var(--space-md) 0;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.move-tab:hover {
+  color: var(--color-text-primary);
+}
+
+.move-tab.active {
+  color: var(--color-accent-primary);
+  border-bottom-color: var(--color-accent-primary);
+}
+
+.moves-table-container {
+  overflow-x: auto;
+}
+
+.moves-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.moves-table th {
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-bold);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+}
+
+.moves-table td {
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  font-size: var(--font-size-sm);
+}
+
+.moves-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.move-name {
+  font-weight: var(--font-weight-bold);
+  text-transform: capitalize;
+}
+
+.move-category {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.move-category-icon {
+  width: 24px;
+  height: auto;
+}
+
+.moves-empty {
+  padding: var(--space-3xl);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* STAB Highlight */
+.stab-bonus {
+  font-weight: bold;
+  color: var(--color-accent-primary);
+  text-shadow: 0 0 10px rgba(255, 61, 90, 0.3);
+}
+
+@media (max-width: 768px) {
+  .moves-table th,
+  .moves-table td {
+    padding: var(--space-sm) var(--space-md);
+  }
+}

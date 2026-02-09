@@ -1,0 +1,666 @@
+.shiny-simulator {
+  padding: var(--space-2xl) 0;
+  min-height: calc(100vh - var(--header-height));
+}
+
+.page-title {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-extrabold);
+  text-align: center;
+  margin-bottom: var(--space-sm);
+  background: linear-gradient(135deg, #ffd700, #ffed4a, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.2);
+  }
+}
+
+.page-subtitle {
+  text-align: center;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2xl);
+}
+
+.simulator-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+}
+
+.settings-panel,
+.stats-panel {
+  padding: var(--space-xl);
+  background: var(--color-bg-card);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow-card);
+}
+
+.settings-panel h2,
+.stats-panel h2 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.setting-group {
+  margin-bottom: var(--space-xl);
+}
+
+.setting-group label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.pokemon-select,
+.method-select {
+  width: 100%;
+  padding: var(--space-md);
+  font-size: var(--font-size-sm);
+  background: var(--color-bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.pokemon-select option,
+.method-select option {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+.method-description {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+  font-style: italic;
+}
+
+.speed-slider {
+  width: 100%;
+  accent-color: var(--color-accent-primary);
+}
+
+.speed-value {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.odds-display {
+  padding: var(--space-md);
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-lg);
+}
+
+.odds-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.odds-info:last-child {
+  margin-bottom: 0;
+}
+
+.odds-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.odds-value {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+/* Pokemon Display */
+.pokemon-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl);
+  background: var(--color-bg-card);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow-card);
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.pokemon-display.shiny-found {
+  border-color: #ffd700;
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.4);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), transparent);
+}
+
+.pokemon-sprite-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokemon-sprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transition: all 0.3s ease;
+}
+
+.pokemon-sprite-container.hunting .pokemon-sprite {
+  animation: bounce 0.5s ease-in-out infinite;
+}
+
+.pokemon-sprite-container.celebrating .pokemon-sprite {
+  animation: celebrate 0.5s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes celebrate {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  75% {
+    transform: scale(1.1) rotate(5deg);
+  }
+}
+
+.shiny-sparkles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 24px;
+  animation: sparkle-fly 1s ease-out forwards;
+}
+
+.sparkle:nth-child(1) {
+  top: 10%;
+  left: 10%;
+}
+.sparkle:nth-child(2) {
+  top: 20%;
+  right: 15%;
+}
+.sparkle:nth-child(3) {
+  top: 50%;
+  left: 5%;
+}
+.sparkle:nth-child(4) {
+  top: 80%;
+  left: 20%;
+}
+.sparkle:nth-child(5) {
+  top: 70%;
+  right: 10%;
+}
+.sparkle:nth-child(6) {
+  top: 30%;
+  left: 50%;
+}
+.sparkle:nth-child(7) {
+  bottom: 10%;
+  left: 40%;
+}
+.sparkle:nth-child(8) {
+  top: 15%;
+  left: 30%;
+}
+.sparkle:nth-child(9) {
+  top: 60%;
+  right: 25%;
+}
+.sparkle:nth-child(10) {
+  bottom: 20%;
+  right: 30%;
+}
+.sparkle:nth-child(11) {
+  top: 40%;
+  left: 15%;
+}
+.sparkle:nth-child(12) {
+  bottom: 30%;
+  left: 60%;
+}
+
+@keyframes sparkle-fly {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) translateY(-20px);
+  }
+}
+
+.pokemon-name {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  text-transform: capitalize;
+  margin-top: var(--space-lg);
+}
+
+.shiny-banner {
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-xl);
+  background: linear-gradient(135deg, #ffd700, #ffed4a);
+  border-radius: var(--radius-full);
+  text-align: center;
+  animation: pulse 0.5s ease-in-out infinite;
+}
+
+.shiny-banner span {
+  display: block;
+  color: #1a1a2e;
+  font-weight: var(--font-weight-bold);
+}
+
+.shiny-count {
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-xs);
+}
+
+/* Stats Panel */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.stat-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.encounters-value {
+  font-family: monospace;
+}
+
+.shinies-value {
+  color: #ffd700;
+}
+
+.probability-value {
+  color: var(--color-accent-primary);
+}
+
+.progress-section {
+  margin-top: var(--space-xl);
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.progress-bar {
+  height: 12px;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.over-odds-message {
+  font-size: var(--font-size-sm);
+  color: #ff5959;
+  text-align: center;
+  margin-top: var(--space-sm);
+}
+
+.history-section {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.history-section h4 {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.history-item {
+  font-size: var(--font-size-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: rgba(255, 215, 0, 0.2);
+  border-radius: var(--radius-sm);
+  color: #ffd700;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.btn-large {
+  padding: var(--space-lg) var(--space-2xl);
+  font-size: var(--font-size-lg);
+}
+
+.btn-primary {
+  background: var(--color-accent-gradient);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-primary);
+}
+
+.btn-secondary {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-accent-primary);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff5959, #ff6b6b);
+  color: white;
+}
+
+/* Fun Facts */
+.fun-facts {
+  padding: var(--space-xl);
+  background: var(--color-bg-card);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.fun-facts h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-md);
+}
+
+.fun-facts p {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.fun-facts strong {
+  color: var(--color-accent-primary);
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: var(--space-lg);
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+  .simulator-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pokemon-display {
+    min-height: 300px;
+  }
+
+  .settings-panel,
+  .stats-panel {
+    order: 1;
+  }
+
+  .pokemon-display {
+    order: 0;
+  }
+}
+
+/* Mobile Large Responsive */
+@media (max-width: 768px) {
+  .shiny-simulator {
+    padding: var(--space-lg) 0;
+  }
+
+  .page-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .page-subtitle {
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-xl);
+  }
+
+  .simulator-grid {
+    gap: var(--space-md);
+  }
+
+  .settings-panel,
+  .stats-panel {
+    padding: var(--space-md);
+  }
+
+  .settings-panel h2,
+  .stats-panel h2 {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--space-md);
+  }
+
+  .setting-group {
+    margin-bottom: var(--space-md);
+  }
+
+  .pokemon-display {
+    padding: var(--space-lg);
+    min-height: 250px;
+  }
+
+  .pokemon-sprite-container {
+    width: 150px;
+    height: 150px;
+  }
+
+  .pokemon-name {
+    font-size: var(--font-size-xl);
+    margin-top: var(--space-md);
+  }
+
+  .controls {
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+  }
+
+  .btn {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--font-size-sm);
+  }
+
+  .btn-large {
+    padding: var(--space-md) var(--space-xl);
+    font-size: var(--font-size-base);
+  }
+
+  .fun-facts {
+    padding: var(--space-md);
+  }
+
+  .fun-facts h3 {
+    font-size: var(--font-size-base);
+  }
+
+  .fun-facts p {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Mobile Small Responsive */
+@media (max-width: 480px) {
+  .shiny-simulator {
+    padding: var(--space-md) 0;
+  }
+
+  .page-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .settings-panel,
+  .stats-panel {
+    padding: var(--space-sm);
+    border-radius: var(--radius-lg);
+  }
+
+  .pokemon-select,
+  .method-select {
+    font-size: var(--font-size-sm);
+    padding: var(--space-sm);
+  }
+
+  .speed-slider {
+    height: 8px;
+  }
+
+  .odds-display {
+    padding: var(--space-sm);
+  }
+
+  .odds-info {
+    font-size: var(--font-size-xs);
+  }
+
+  .pokemon-display {
+    padding: var(--space-md);
+    min-height: 200px;
+    border-radius: var(--radius-xl);
+  }
+
+  .pokemon-sprite-container {
+    width: 120px;
+    height: 120px;
+  }
+
+  .pokemon-name {
+    font-size: var(--font-size-lg);
+  }
+
+  .shiny-banner {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .stat-row {
+    padding: var(--space-sm) 0;
+  }
+
+  .stat-label {
+    font-size: var(--font-size-xs);
+  }
+
+  .stat-value {
+    font-size: var(--font-size-base);
+  }
+
+  .progress-bar {
+    height: 8px;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sparkle {
+    font-size: 16px;
+  }
+}

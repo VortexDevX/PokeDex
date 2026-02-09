@@ -1,0 +1,310 @@
+/**
+ * ============================================
+ * POKÉDEX THEME CONFIGURATION
+ * ============================================
+ * 
+ * This file contains ALL design tokens for the application.
+ * To change the theme, modify ONLY this file.
+ * 
+ * Supported theme modes:
+ * - Default (dark gradient)
+ * - [data-theme="light"] - Light mode
+ * - [data-theme="flat"] - No gradients
+ * 
+ * ============================================
+ */
+
+:root {
+  /* ==========================================
+   * COLOR PALETTE
+   * ========================================== */
+
+  /* Primary Brand Colors */
+  --theme-primary: #ff3d5a;
+  --theme-primary-hover: #ff5c75;
+  --theme-primary-active: #e6364f;
+
+  /* Secondary Colors */
+  --theme-secondary: #6366f1;
+  --theme-secondary-hover: #818cf8;
+
+  /* Accent Colors */
+  --theme-accent-cyan: #22d3ee;
+  --theme-accent-green: #10b981;
+  --theme-accent-yellow: #fbbf24;
+  --theme-accent-orange: #f97316;
+
+  /* Status Colors */
+  --theme-success: #22c55e;
+  --theme-warning: #eab308;
+  --theme-error: #ef4444;
+  --theme-info: #3b82f6;
+
+  /* ==========================================
+   * BACKGROUND COLORS
+   * ========================================== */
+
+  --theme-bg-base: #0a0a0f;
+  --theme-bg-surface: #12121a;
+  --theme-bg-elevated: #1a1a24;
+  --theme-bg-card: rgba(255, 255, 255, 0.03);
+  --theme-bg-card-hover: rgba(255, 255, 255, 0.06);
+  --theme-bg-input: rgba(255, 255, 255, 0.05);
+  --theme-bg-overlay: rgba(0, 0, 0, 0.6);
+
+  /* ==========================================
+   * TEXT COLORS
+   * ========================================== */
+
+  --theme-text-primary: #ffffff;
+  --theme-text-secondary: #a0aec0;
+  --theme-text-muted: #4a5568;
+  --theme-text-inverse: #0a0a0f;
+
+  /* ==========================================
+   * GRADIENTS
+   * ========================================== */
+
+  --theme-gradient-primary: linear-gradient(135deg, #ff3d5a 0%, #ff6b3d 100%);
+  --theme-gradient-secondary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --theme-gradient-cyan: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+  --theme-gradient-gold: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  --theme-gradient-surface: linear-gradient(
+    180deg,
+    var(--theme-bg-surface) 0%,
+    var(--theme-bg-base) 100%
+  );
+
+  /* ==========================================
+   * BORDERS
+   * ========================================== */
+
+  --theme-border-subtle: rgba(255, 255, 255, 0.06);
+  --theme-border-default: rgba(255, 255, 255, 0.1);
+  --theme-border-accent: rgba(255, 255, 255, 0.15);
+  --theme-border-focus: var(--theme-primary);
+
+  /* ==========================================
+   * SHADOWS
+   * ========================================== */
+
+  --theme-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --theme-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --theme-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --theme-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.4);
+  --theme-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --theme-shadow-glow-primary: 0 0 30px rgba(255, 61, 90, 0.3);
+  --theme-shadow-glow-secondary: 0 0 30px rgba(99, 102, 241, 0.3);
+
+  /* ==========================================
+   * TYPOGRAPHY
+   * ========================================== */
+
+  /* Font Families */
+  --theme-font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --theme-font-display: "Outfit", var(--theme-font-sans);
+  --theme-font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Font Sizes */
+  --theme-text-xs: 0.75rem; /* 12px */
+  --theme-text-sm: 0.875rem; /* 14px */
+  --theme-text-base: 1rem; /* 16px */
+  --theme-text-lg: 1.125rem; /* 18px */
+  --theme-text-xl: 1.25rem; /* 20px */
+  --theme-text-2xl: 1.5rem; /* 24px */
+  --theme-text-3xl: 2rem; /* 32px */
+  --theme-text-4xl: 2.5rem; /* 40px */
+  --theme-text-5xl: 3rem; /* 48px */
+  --theme-text-6xl: 4rem; /* 64px */
+
+  /* Font Weights */
+  --theme-font-normal: 400;
+  --theme-font-medium: 500;
+  --theme-font-semibold: 600;
+  --theme-font-bold: 700;
+  --theme-font-extrabold: 800;
+
+  /* Line Heights */
+  --theme-leading-none: 1;
+  --theme-leading-tight: 1.25;
+  --theme-leading-normal: 1.5;
+  --theme-leading-relaxed: 1.75;
+
+  /* ==========================================
+   * SPACING
+   * ========================================== */
+
+  --theme-space-0: 0;
+  --theme-space-1: 0.25rem; /* 4px */
+  --theme-space-2: 0.5rem; /* 8px */
+  --theme-space-3: 0.75rem; /* 12px */
+  --theme-space-4: 1rem; /* 16px */
+  --theme-space-5: 1.25rem; /* 20px */
+  --theme-space-6: 1.5rem; /* 24px */
+  --theme-space-8: 2rem; /* 32px */
+  --theme-space-10: 2.5rem; /* 40px */
+  --theme-space-12: 3rem; /* 48px */
+  --theme-space-16: 4rem; /* 64px */
+  --theme-space-20: 5rem; /* 80px */
+
+  /* ==========================================
+   * BORDER RADIUS
+   * ========================================== */
+
+  --theme-radius-none: 0;
+  --theme-radius-sm: 0.25rem; /* 4px */
+  --theme-radius-md: 0.5rem; /* 8px */
+  --theme-radius-lg: 0.75rem; /* 12px */
+  --theme-radius-xl: 1rem; /* 16px */
+  --theme-radius-2xl: 1.5rem; /* 24px */
+  --theme-radius-3xl: 2rem; /* 32px */
+  --theme-radius-full: 9999px;
+
+  /* ==========================================
+   * LAYOUT
+   * ========================================== */
+
+  --theme-header-height: 72px;
+  --theme-container-max: 1400px;
+  --theme-sidebar-width: 280px;
+
+  /* ==========================================
+   * TRANSITIONS
+   * ========================================== */
+
+  --theme-transition-fast: 150ms ease;
+  --theme-transition-normal: 250ms ease;
+  --theme-transition-slow: 400ms ease;
+  --theme-transition-bounce: 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* ==========================================
+   * Z-INDEX LAYERS
+   * ========================================== */
+
+  --theme-z-base: 0;
+  --theme-z-dropdown: 100;
+  --theme-z-sticky: 150;
+  --theme-z-modal: 200;
+  --theme-z-popover: 250;
+  --theme-z-toast: 300;
+
+  /* ==========================================
+   * POKEMON TYPE COLORS
+   * ========================================== */
+
+  --type-normal: #a8a878;
+  --type-fire: #f08030;
+  --type-water: #6890f0;
+  --type-electric: #f8d030;
+  --type-grass: #78c850;
+  --type-ice: #98d8d8;
+  --type-fighting: #c03028;
+  --type-poison: #a040a0;
+  --type-ground: #e0c068;
+  --type-flying: #a890f0;
+  --type-psychic: #f85888;
+  --type-bug: #a8b820;
+  --type-rock: #b8a038;
+  --type-ghost: #705898;
+  --type-dragon: #7038f8;
+  --type-dark: #705848;
+  --type-steel: #b8b8d0;
+  --type-fairy: #ee99ac;
+}
+
+/* ==========================================
+ * LIGHT THEME
+ * ========================================== */
+
+[data-theme="light"] {
+  /* Backgrounds */
+  --theme-bg-base: #f8fafc;
+  --theme-bg-surface: #ffffff;
+  --theme-bg-elevated: #f1f5f9;
+  --theme-bg-card: rgba(0, 0, 0, 0.02);
+  --theme-bg-card-hover: rgba(0, 0, 0, 0.04);
+  --theme-bg-input: rgba(0, 0, 0, 0.03);
+  --theme-bg-overlay: rgba(0, 0, 0, 0.4);
+
+  /* Text */
+  --theme-text-primary: #0f172a;
+  --theme-text-secondary: #475569;
+  --theme-text-muted: #94a3b8;
+  --theme-text-inverse: #ffffff;
+
+  /* Borders */
+  --theme-border-subtle: rgba(0, 0, 0, 0.06);
+  --theme-border-default: rgba(0, 0, 0, 0.1);
+  --theme-border-accent: rgba(0, 0, 0, 0.15);
+
+  /* Shadows */
+  --theme-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --theme-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --theme-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --theme-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.12);
+  --theme-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --theme-shadow-glow-primary: 0 0 30px rgba(255, 61, 90, 0.15);
+}
+
+/* ==========================================
+ * FLAT THEME (No Gradients)
+ * ========================================== */
+
+[data-theme="flat"],
+[data-theme="flat-light"] {
+  --theme-gradient-primary: var(--theme-primary);
+  --theme-gradient-secondary: var(--theme-secondary);
+  --theme-gradient-cyan: var(--theme-accent-cyan);
+  --theme-gradient-gold: var(--theme-accent-yellow);
+  --theme-gradient-surface: var(--theme-bg-surface);
+}
+
+[data-theme="flat-light"] {
+  /* Inherit light theme colors */
+  --theme-bg-base: #f8fafc;
+  --theme-bg-surface: #ffffff;
+  --theme-bg-elevated: #f1f5f9;
+  --theme-bg-card: rgba(0, 0, 0, 0.02);
+  --theme-text-primary: #0f172a;
+  --theme-text-secondary: #475569;
+  --theme-text-muted: #94a3b8;
+  --theme-border-subtle: rgba(0, 0, 0, 0.06);
+  --theme-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================
+ * RESPONSIVE BREAKPOINTS
+ * ========================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --theme-header-height: 64px;
+    --theme-text-5xl: 2.5rem;
+    --theme-text-6xl: 3rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root {
+    --theme-header-height: 60px;
+    --theme-text-4xl: 2rem;
+    --theme-text-5xl: 2.25rem;
+    --theme-text-6xl: 2.5rem;
+    --theme-space-8: 1.5rem;
+    --theme-space-10: 2rem;
+    --theme-space-12: 2.5rem;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  :root {
+    --theme-text-3xl: 1.5rem;
+    --theme-text-4xl: 1.75rem;
+    --theme-text-5xl: 2rem;
+    --theme-text-6xl: 2.25rem;
+  }
+}
